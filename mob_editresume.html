@@ -1,0 +1,2794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePro | Create Professional Resumes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-bg: #121212;
+            --secondary-bg: #1e1e1e;
+            --card-bg: #252525;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-color: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --toolbar-bg: #2a2a2a;
+            --resume-bg: #ffffff;
+            --resume-text: #333333;
+        }
+
+        .light-mode {
+            --primary-bg: #f5f7fa;
+            --secondary-bg: #ffffff;
+            --card-bg: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --accent-color: #2d3748;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --toolbar-bg: #edf2f7;
+            --resume-bg: #ffffff;
+            --resume-text: #2d3748;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--secondary-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+
+        /* Header Styles --------------------------------------------------------------------------- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: rgba(0, 0, 0, 0);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .light-mode .header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .app-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-name i {
+            color: var(--accent-color);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 50px;
+            height: 26px;
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+        }
+                /* Header Styles --------------------------------------------------------------------------- */
+
+        .toggle-circle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            transition: transform 0.3s;
+        }
+
+        .light-mode .toggle-circle {
+            transform: translateX(24px);
+        }
+                        /* Header Styles --------------------------------------------------------------------------- */
+
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a6a6a, #3a3a3a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 2px solid var(--accent-color);
+        }
+
+        .light-mode .profile-icon {
+            background: linear-gradient(135deg, #e0e0e0, #a0a0a0);
+            color: var(--text-primary);
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.05);
+        }
+
+.open_close_button {
+    position: absolute;
+    top: 11vh;
+    left: 50%;
+    background-color: var(--toolbar-bg);
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: fit-content;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: position 0.3s ease;
+}
+
+.open_close_button.fixed-top {
+    position: fixed;
+    top: 40px;
+}
+
+/* Blur Overlay Styles */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Menu Styles */
+.tools-menu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    z-index: 1001;
+    box-shadow: 0 20px 60px var(--shadow-color);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-width: 300px;
+    max-width: 90vw;
+}
+
+.tools-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.menu-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.close-menu {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: transform 0.2s;
+}
+
+.close-menu:hover {
+    transform: rotate(90deg);
+}
+
+.menu-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.menu-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    background: var(--toolbar-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.light-mode .menu-option {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.menu-option:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--primary-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px var(--shadow-color);
+}
+
+.menu-option i {
+    font-size: 18px;
+}
+
+/* A4 Sheet Styles */
+.a4-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background: var(--primary-bg);
+    min-height: 100vh;
+}
+
+.a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    background: var(--resume-bg);
+    color: var(--resume-text);
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    font-size: 11pt;
+    line-height: 1.6;
+    position: relative;
+    overflow: hidden;
+}
+
+.resume-section {
+    margin-bottom: 20px;
+}
+
+.resume-section.editable {
+    position: relative;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.resume-section.editable:hover {
+    background: rgba(100, 100, 255, 0.1);
+}
+
+.resume-section-title {
+    font-size: 13pt;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--resume-text);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.resume-section-title:hover {
+    color: #2196F3;
+}
+
+.resume-section-content {
+    font-size: 10.5pt;
+}
+
+.resume-header {
+    position: relative;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    min-height: 180px;
+}
+
+.resume-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #333333 0%, #1a1a1a 100%);
+    z-index: 1;
+}
+
+.resume-header-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 180px;
+}
+
+.resume-header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.resume-header-photo-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.resume-header-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    display: none;
+}
+
+.resume-header-text {
+    flex: 1;
+}
+
+.resume-name {
+    font-size: 28pt;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: all 0.2s;
+}
+
+.resume-name:hover {
+    transform: scale(1.02);
+}
+
+.resume-contact {
+    font-size: 11pt;
+    color: #d0d0d0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: all 0.2s;
+}
+
+.resume-contact:hover {
+    color: #ffffff;
+}
+
+/* Editable elements in header - when selected */
+.header-element {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.header-element.selected {
+    outline: 2px dashed rgba(33, 150, 243, 0.5);
+    outline-offset: 2px;
+}
+
+/* Photo specific highlight */
+.resume-header-photo-container {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4a4a4a, #2a2a2a);
+    border: 2px solid rgba(255,255,255,0.06);
+}
+
+.resume-header-photo-container .resume-header-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.resume-header-photo-container,
+.resume-header-photo-container .resume-header-photo {
+    transform-origin: 50% 50%;
+}
+
+.resume-header-photo-container .photo-placeholder {
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    text-align: center;
+    user-select: none;
+}
+
+.resume-header-photo-container.selected {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(33,150,243,0.14), 0 6px 20px rgba(0,0,0,0.4) inset;
+    border: 2px solid rgba(33,150,243,0.85);
+}
+
+.selector-element-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.selector-element-item.selected {
+    background: rgba(255,255,255,0.02);
+}
+
+.element-delete-btn {
+    background: transparent;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.resume-custom {
+    color: var(--text-primary);
+    font-size: 11pt;
+}
+
+/* Blur control UI */
+.header-control-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.header-control-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.header-element-selector {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(calc(100% + 20px));
+    background: rgba(37, 37, 37, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 16px 16px 0 0;
+    padding: 25px;
+    z-index: 1100;
+    box-shadow: 0 -20px 60px var(--shadow-color);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 600px;
+    width: calc(100% - 40px);
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-element-selector.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.selector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.selector-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.selector-close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: transform 0.2s;
+}
+
+.selector-close-btn:hover {
+    transform: rotate(90deg);
+}
+
+.selector-elements-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.selector-element-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: var(--toolbar-bg);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.selector-element-item:hover {
+    border-color: var(--accent-color);
+    transform: translateX(4px);
+}
+
+.selector-element-item.selected {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--primary-bg);
+}
+
+.selector-element-item.selected strong {
+    color: var(--primary-bg);
+}
+
+.element-item-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.element-item-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.selector-controls {
+    background: var(--toolbar-bg);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.selector-controls h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.control-group {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-row label {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 80px;
+    color: var(--text-primary);
+}
+
+.control-row input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+    cursor: pointer;
+}
+
+.control-row input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+}
+
+.control-row input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    border: none;
+}
+
+.control-value {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 50px;
+    text-align: right;
+    color: var(--accent-color);
+}
+
+.control-row input[type="color"] {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.selector-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.selector-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.selector-btn-primary {
+    background: #2196F3;
+    color: white;
+}
+
+.selector-btn-primary:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(33, 150, 243, 0.3);
+}
+
+.selector-btn-secondary {
+    background: var(--toolbar-bg);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.selector-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+}
+
+.selector-btn-danger {
+    background: #f44336;
+    color: white;
+}
+
+.selector-btn-danger:hover {
+    background: #da190b;
+}
+
+.no-selection-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.resume-entry {
+    margin-bottom: 12px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 3px;
+    transition: all 0.2s;
+}
+
+.resume-entry:hover {
+    background: rgba(100, 100, 255, 0.08);
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.entry-title {
+    flex: 1;
+}
+
+.entry-date {
+    font-size: 10pt;
+    color: #666;
+    margin-left: 10px;
+}
+
+.entry-subtitle {
+    font-size: 10.5pt;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 3px;
+}
+
+.entry-description {
+    font-size: 10pt;
+    line-height: 1.5;
+    margin-left: 10px;
+}
+
+.entry-description li {
+    margin: 2px 0;
+}
+
+/* Edit Mode Styles */
+.resume-section.edit-mode {
+    background: rgba(100, 100, 255, 0.15);
+    border: 2px solid #2196F3;
+    padding: 12px;
+}
+
+.editable-text {
+    display: inline;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.editable-text.active {
+    background: rgba(255, 255, 0, 0.3);
+    border: 1px solid #FFC107;
+}
+
+@media (max-width: 768px) {
+    .a4-sheet {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+}
+
+/* Edit Header Modal Styles - REMOVED, using new header element selector instead */
+
+.preview-header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.preview-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.preview-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.preview-contact {
+    font-size: 12px;
+    color: #666;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.btn-primary {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(33, 150, 243, 0.3);
+}
+
+.btn-secondary {
+    background: var(--toolbar-bg);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+        /* ===== TEXT EDITOR MODAL STYLES ===== */
+        .text-editor-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            backdrop-filter: none;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .text-editor-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .text-editor-modal {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(calc(100% + 20px));
+            background: var(--card-bg);
+            border-radius: 16px 16px 0 0;
+            padding: 25px;
+            z-index: 2001;
+            box-shadow: 0 -20px 60px var(--shadow-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: calc(100% - 40px);
+            max-width: 600px;
+            max-height: 70vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+        }
+
+        .text-editor-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .text-editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            gap: 10px;
+        }
+
+        .text-editor-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .text-editor-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: transform 0.2s;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .text-editor-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Mode Toggle Styles */
+        .mode-toggle-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--toolbar-bg);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .mode-toggle-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            min-width: 100%;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mode-btn-group {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .mode-btn.active {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        /* Text Controls Section */
+        .text-controls-section {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .control-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--toolbar-bg);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .control-item label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 80px;
+            white-space: nowrap;
+        }
+
+        .control-item input[type="color"] {
+            width: 45px;
+            height: 35px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .control-item input[type="number"] {
+            flex: 1;
+            min-width: 80px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 12px;
+        }
+
+        .control-item select {
+            flex: 1;
+            min-width: 100px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .format-buttons-group {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .format-btn {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--text-primary);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 60px;
+        }
+
+        .format-btn.active {
+            background: #2196F3;
+            border-color: #2196F3;
+            color: white;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        .format-btn:hover:not(.active) {
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Preview Section - Hidden */
+        .text-preview-section {
+            display: none !important;
+        }
+
+        .text-preview-label {
+            display: none !important;
+        }
+
+        .text-preview {
+            display: none !important;
+        }
+
+        /* Action Buttons */
+        .text-editor-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .text-editor-actions .btn {
+            flex: 1;
+        }
+        /* Move & Scale (draggable section overlays) */
+        .movable-container {
+            position: absolute;
+            border: 2px dashed rgba(33,150,243,0.7);
+            border-radius: 6px;
+            background: transparent;
+            padding: 10px;
+            box-sizing: border-box;
+            z-index: 3000;
+            cursor: move;
+            user-select: text;
+            touch-action: none;
+            overflow: visible;
+        }
+
+        .movable-container .movable-content {
+            width: 100%;
+            height: 100%;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .movable-handle {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            right: -8px;
+            bottom: -8px;
+            background: #2196F3;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            cursor: se-resize;
+            z-index: 3010;
+        }
+
+        /* Ensure A4 sheet is positioning context (already is, but enforce) */
+        .a4-sheet { position: relative; }
+
+
+       
+    </style>
+</head> 
+<div id="resumeproeditor">
+        <div class="header">
+            <div class="app-name">
+                <i class="fas fa-file-alt"></i>
+                ResumePro - Editor
+            </div>
+            <div class="header-right">
+                
+                <div class="profile-icon">JS</div>
+            </div>
+        </div>
+
+        <div id="tools">
+            <button class="open_close_button" id="toolsBtn">
+                <i class="fa fa-tools"></i>
+            </button>
+        </div>
+
+        <!-- Menu Overlay -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <!-- Tools Menu -->
+        <div class="tools-menu" id="toolsMenu">
+            <div class="menu-title">
+                <span>Editing Tools</span>
+                <button class="close-menu" id="closeMenuBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="menu-options">
+                <div class="menu-option" data-tool="edit-head">
+                    <i class="fas fa-heading"></i>
+                    <span>Edit Head</span>
+                </div>
+                <div class="menu-option" data-tool="text-edit">
+                    <i class="fas fa-font"></i>
+                    <span>Text Edit</span>
+                </div>
+                <div class="menu-option" data-tool="color">
+                    <i class="fas fa-palette"></i>
+                    <span>Color</span>
+                </div>
+                <div class="menu-option" data-tool="add-section">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Section</span>
+                </div>
+                <div class="menu-option" data-tool="move-scale">
+                    <i class="fas fa-arrows-alt"></i>
+                    <span>Move & Scale</span>
+                </div>
+                <div class="menu-option" data-tool="bullet-points">
+                    <i class="fas fa-list"></i>
+                    <span>Bullet Points</span>
+                </div>
+                <div class="menu-option" data-tool="font">
+                    <i class="fas fa-text-height"></i>
+                    <span>Font</span>
+                </div>
+
+                    <div class="menu-option" data-tool="save-resume">
+    <i class="fas fa-save"></i>
+    <span>Save Resume</span>
+</div>
+            </div>
+        </div>
+
+        <!-- Header Element Control Overlay -->
+        <div class="header-control-overlay" id="headerControlOverlay"></div>
+
+        <!-- Header Element Selector UI -->
+        <div class="header-element-selector" id="headerElementSelector">
+            <div class="selector-header">
+                <h2>Customize Header Elements</h2>
+                <button class="selector-close-btn" id="closeSelectorBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="selector-elements-list" id="selectorElementsList">
+                <!-- Elements will be populated here by JavaScript -->
+            </div>
+
+            <div class="no-selection-message" id="noSelectionMsg" style="display:none;">
+                Select an element to customize it
+            </div>
+
+            <!-- Text Editing Panel -->
+            <div class="selector-controls text-edit-panel" id="textEditPanel" style="display:none;">
+                <h3>Edit Text</h3>
+                
+                <div class="control-group">
+                    <!-- Mode Toggle: Select All vs Only Selected -->
+                    <div class="control-row" style="justify-content:space-between; align-items:center;">
+                        <label>Edit Mode</label>
+                        <div class="mode-toggle" style="display:flex; gap:8px;">
+                            <button class="mode-btn active" id="textModeAll" data-mode="all" title="Apply to all text in header">All Text</button>
+                            <button class="mode-btn" id="textModeSelected" data-mode="selected" title="Apply only to selected text">Selected Only</button>
+                        </div>
+                    </div>
+
+                    <!-- Font Style Dropdown -->
+                    <div class="control-row">
+                        <label>Font Style</label>
+                        <select id="ctrlFontStyle" style="flex:1; padding:6px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:var(--card-bg); color:var(--text-primary);">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="Courier New, monospace">Courier New</option>
+                            <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+                            <option value="Segoe UI, sans-serif">Segoe UI</option>
+                        </select>
+                    </div>
+
+                    <!-- Font Size Input -->
+                    <div class="control-row">
+                        <label>Font Size</label>
+                        <input type="number" id="ctrlFontSize" min="8" max="72" value="16" style="width:60px; padding:6px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:var(--card-bg); color:var(--text-primary);">
+                        <span style="color:var(--text-secondary); font-size:12px;">px</span>
+                    </div>
+
+                    <!-- Bold and Underline Toggles -->
+                    <div class="control-row" style="gap:12px;">
+                        <label style="min-width:80px;">Formatting</label>
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="ctrlBold">
+                            <span><strong>Bold</strong></span>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="ctrlUnderline">
+                            <span><u>Underline</u></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selector-controls" id="selectorControls" style="display:none;">
+                <h3>Transform & Style</h3>
+                
+                <div class="control-group">
+                    <div class="control-row">
+                        <label>Move X</label>
+                        <input type="range" id="ctrlMoveX" min="-200" max="200" step="1" value="0">
+                        <div class="control-value" id="ctrlMoveXVal">0px</div>
+                    </div>
+                    <div class="control-row">
+                        <label>Move Y</label>
+                        <input type="range" id="ctrlMoveY" min="-200" max="200" step="1" value="0">
+                        <div class="control-value" id="ctrlMoveYVal">0px</div>
+                    </div>
+                    <div class="control-row">
+                        <label>Scale X</label>
+                        <input type="range" id="ctrlScaleX" min="0.1" max="3" step="0.05" value="1">
+                        <div class="control-value" id="ctrlScaleXVal">100%</div>
+                    </div>
+                    <div class="control-row">
+                        <label>Scale Y</label>
+                        <input type="range" id="ctrlScaleY" min="0.1" max="3" step="0.05" value="1">
+                        <div class="control-value" id="ctrlScaleYVal">100%</div>
+                    </div>
+                    <div class="control-row">
+                        <label>Rotate Z</label>
+                        <input type="range" id="ctrlRotateZ" min="-180" max="180" step="1" value="0">
+                        <div class="control-value" id="ctrlRotateZVal">0°</div>
+                    </div>
+                    <div class="control-row">
+                        <label>Color</label>
+                        <input type="color" id="ctrlColor" value="#ffffff">
+                    </div>
+                    <div class="control-row photo-actions" id="photoActions" style="display:none; gap:8px; align-items:center;">
+                        <label style="min-width:70px;">Photo</label>
+                        <input type="file" id="ctrlPhotoFile" accept="image/*" style="display:none;">
+                        <button class="selector-btn" id="uploadPhotoBtn" type="button"><i class="fas fa-upload"></i> Upload Photo</button>
+                        <button class="selector-btn selector-btn-danger" id="removePhotoBtn" type="button" style="display:none;"><i class="fas fa-trash"></i> Remove Photo</button>
+                        <div class="photo-controls" style="display:flex; gap:6px; align-items:center; margin-left:8px;">
+                            <div class="photo-move">
+                                <button class="small-btn" id="photoMoveUp" title="Move Up">⬆</button>
+                                <div style="display:flex; gap:6px; margin-top:4px;">
+                                    <button class="small-btn" id="photoMoveLeft" title="Move Left">⬅</button>
+                                    <button class="small-btn" id="photoMoveRight" title="Move Right">➡</button>
+                                </div>
+                                <button class="small-btn" id="photoMoveDown" title="Move Down" style="margin-top:4px;">⬇</button>
+                            </div>
+                            <div class="photo-scale" style="display:flex; gap:6px; align-items:center;">
+                                <button class="small-btn" id="photoScaleDown" title="Scale Down">-</button>
+                                <span style="font-size:12px; color:var(--text-secondary);">Scale</span>
+                                <button class="small-btn" id="photoScaleUp" title="Scale Up">+</button>
+                            </div>
+                            <button class="small-btn" id="photoReset" title="Reset Photo">⤾</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selector-buttons">
+                <button class="selector-btn selector-btn-secondary" id="addElementBtn">
+                    <i class="fas fa-plus"></i> Add Custom
+                </button>
+                <button class="selector-btn selector-btn-danger" id="deleteElementBtn" style="display:none;">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="selector-btn selector-btn-primary" id="doneEditingBtn">
+                    <i class="fas fa-check"></i> Done
+                </button>
+            </div>
+        </div>
+
+        <!-- Text Editor Modal -->
+        <div class="text-editor-overlay" id="textEditorOverlay"></div>
+        <div class="text-editor-modal" id="textEditorModal">
+            <div class="text-editor-header">
+                <div>
+                    <h2>Text Editor</h2>
+                    <p id="editorInstructions" style="font-size: 11px; color: var(--text-secondary); margin-top: 4px; font-weight: 400;">Adjust formatting below - changes apply instantly</p>
+                </div>
+                <button class="text-editor-close" id="textEditorClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle-group">
+                <label class="mode-toggle-label">Edit Mode</label>
+                <div class="mode-btn-group">
+                    <button class="mode-btn active" id="modeAllText" data-mode="all">
+                        <i class="fas fa-check-circle"></i> All Text
+                    </button>
+                    <button class="mode-btn" id="modeSelectedText" data-mode="selected">
+                        <i class="fas fa-mouse"></i> Selected Only
+                    </button>
+                </div>
+            </div>
+
+            <!-- Text Controls -->
+            <div class="text-controls-section">
+                <!-- Font Color -->
+                <div class="control-item">
+                    <label>Font Color</label>
+                    <input type="color" id="textColorPicker" value="#333333">
+                </div>
+
+                <!-- Font Style -->
+                <div class="control-item">
+                    <label>Font Style</label>
+                    <select id="textFontFamily">
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="Courier New, monospace">Courier New</option>
+                        <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+                        <option value="Segoe UI, sans-serif">Segoe UI</option>
+                        <option value="Verdana, sans-serif">Verdana</option>
+                        <option value="Comic Sans MS, cursive">Comic Sans MS</option>
+                    </select>
+                </div>
+
+                <!-- Font Size -->
+                <div class="control-item">
+                    <label>Font Size</label>
+                    <input type="number" id="textFontSize" value="11" min="8" max="72">
+                    <span style="color: var(--text-secondary); font-size: 12px; margin-left: 5px;">pt</span>
+                </div>
+
+                <!-- Bold & Underline -->
+                <div class="control-item">
+                    <label>Formatting</label>
+                    <div class="format-buttons-group">
+                        <button class="format-btn" id="textBoldBtn" title="Bold">
+                            <i class="fas fa-bold"></i> Bold
+                        </button>
+                        <button class="format-btn" id="textUnderlineBtn" title="Underline">
+                            <i class="fas fa-underline"></i> Underline
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="text-preview-section">
+                <div class="text-preview-label">Preview</div>
+                <div class="text-preview" id="textPreview">Sample Text Preview</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-editor-actions">
+                <button class="btn btn-secondary" id="textEditorCancel">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-primary" id="textEditorApply">
+                    <i class="fas fa-check"></i> Apply
+                </button>
+            </div>
+        </div>
+
+<div id="a4sheet_resumeedit" class="a4-container">
+    <div class="a4-sheet">
+        <!-- Header Section -->
+        <div class="resume-header">
+            <div class="resume-header-bg" id="headerBg"></div>
+            <div class="resume-header-content">
+                <div class="resume-header-left">
+                    <div class="resume-header-photo-container header-element" data-element-id="photo" style="display: none;">
+                        <img class="resume-header-photo" id="resumePhoto" src="" alt="Profile Photo" style="display: none;">
+                        <div class="photo-placeholder">Photo</div>
+                    </div>
+                    <div class="resume-header-text">
+                        <div class="resume-name header-element" id="resumeName" contenteditable="true" data-element-id="name" data-placeholder="Your Name">Your Name</div>
+                        <div class="resume-contact header-element" id="resumeContact" contenteditable="true" data-element-id="contact" data-placeholder="email@example.com | (123) 456-7890 | City, State">email@example.com | (123) 456-7890 | City, State</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="resume-section editable" data-section="summary">
+            <div class="resume-section-title" contenteditable="true">PROFESSIONAL SUMMARY</div>
+            <div class="resume-section-content" contenteditable="true" data-placeholder="Add your professional summary here">
+                Brief overview of your professional background, key skills, and career objectives.
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <div class="resume-section editable" data-section="experience">
+            <div class="resume-section-title" contenteditable="true">EXPERIENCE</div>
+            <div class="resume-section-content">
+                <div class="resume-entry" contenteditable="true">
+                    <div class="entry-header">
+                        <div class="entry-title">Job Title</div>
+                        <div class="entry-date">2020 - Present</div>
+                    </div>
+                    <div class="entry-subtitle">Company Name</div>
+                    <div class="entry-description">
+                        • Achievement and responsibility<br>
+                        • Key accomplishment<br>
+                        • Additional contribution
+                    </div>
+                </div>
+
+                <div class="resume-entry" contenteditable="true">
+                    <div class="entry-header">
+                        <div class="entry-title">Previous Job Title</div>
+                        <div class="entry-date">2018 - 2020</div>
+                    </div>
+                    <div class="entry-subtitle">Previous Company</div>
+                    <div class="entry-description">
+                        • Achievement and responsibility<br>
+                        • Key accomplishment<br>
+                        • Additional contribution
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="resume-section editable" data-section="education">
+            <div class="resume-section-title" contenteditable="true">EDUCATION</div>
+            <div class="resume-section-content">
+                <div class="resume-entry" contenteditable="true">
+                    <div class="entry-header">
+                        <div class="entry-title">Degree Name</div>
+                        <div class="entry-date">2018</div>
+                    </div>
+                    <div class="entry-subtitle">University Name</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="resume-section editable" data-section="skills">
+            <div class="resume-section-title" contenteditable="true">SKILLS</div>
+            <div class="resume-section-content" contenteditable="true" data-placeholder="Add skills separated by commas">
+                Communication • Leadership • Project Management • Technical Skills • Problem Solving
+            </div>
+        </div>
+
+        <!-- Certifications Section -->
+        <div class="resume-section editable" data-section="certifications">
+            <div class="resume-section-title" contenteditable="true">CERTIFICATIONS</div>
+            <div class="resume-section-content" contenteditable="true" data-placeholder="Add certifications">
+                Professional Certification Name - Issuing Organization (Year)
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+    const button = document.querySelector('.open_close_button');
+    const initialTop = button.offsetTop;
+    const menuOverlay = document.getElementById('menuOverlay');
+    const toolsMenu = document.getElementById('toolsMenu');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const toolsBtn = document.getElementById('toolsBtn');
+    const menuOptions = document.querySelectorAll('.menu-option');
+
+    // Scroll functionality
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > initialTop - 20) {
+            button.classList.add('fixed-top');
+        } else {
+            button.classList.remove('fixed-top');
+        }
+    });
+
+    // Open menu
+    toolsBtn.addEventListener('click', () => {
+        menuOverlay.classList.add('active');
+        toolsMenu.classList.add('active');
+    });
+
+    // Close menu
+    function closeMenu() {
+        menuOverlay.classList.remove('active');
+        toolsMenu.classList.remove('active');
+    }
+
+    closeMenuBtn.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+    // Menu option click handlers
+    menuOptions.forEach(option => {
+        option.addEventListener('click', (e) => {
+            const tool = option.dataset.tool;
+            console.log('Selected tool:', tool);
+            
+            // Handle different tools
+            switch(tool) {
+                case 'edit-head':
+                    enableEditMode('header');
+                    break;
+                case 'text-edit':
+                    // Open the new text editor modal
+                    textEditor.openModal();
+                    break;
+                case 'color':
+                    openColorPicker();
+                    break;
+                case 'add-section':
+                    addNewSection();
+                    break;
+                case 'move-scale':
+                    enableMoveScale();
+                    break;
+                case 'bullet-points':
+                    enableBulletMode();
+                    break;
+                case 'font':
+                    openFontSelector();
+                    break;
+                case 'save-resume':
+                saveResume();
+                break;
+            }
+            closeMenu();
+        });
+    });
+
+    // Enable edit mode for header
+    function enableEditMode(type) {
+        if (type === 'header') {
+            headerManager.openSelector();
+        }
+    }
+    class HeaderElementManager {
+        constructor() {
+            this.elements = new Map([
+                ['head', { id: 'head', name: 'Head', type: 'background', native: true, moveX: 0, moveY: 0, scaleX: 1, scaleY: 1, rotateZ: 0, color: '#333333' }],
+                ['name', { id: 'name', name: 'Name', type: 'text', native: true, moveX: 0, moveY: 0, scaleX: 1, scaleY: 1, rotateZ: 0, color: '#ffffff' }],
+                ['contact', { id: 'contact', name: 'Contact', type: 'text', native: true, moveX: 0, moveY: 0, scaleX: 1, scaleY: 1, rotateZ: 0, color: '#d0d0d0' }],
+                ['photo', { id: 'photo', name: 'Photo', type: 'image', native: true, moveX: 0, moveY: 0, scaleX: 1, scaleY: 1, rotateZ: 0, color: '#ffffff' }]
+            ]);
+            this.selectedElement = null;
+            this.customCounter = 0;
+            this.init();
+        }
+
+        init() {
+            this.setupUI();
+            this.setupEventListeners();
+            this.renderElementsList();
+            this.applyInitialStyles();
+        }
+
+
+        setupUI() {
+            // Reference to UI elements
+            this.overlay = document.getElementById('headerControlOverlay');
+            this.selector = document.getElementById('headerElementSelector');
+            this.elementsList = document.getElementById('selectorElementsList');
+            this.controls = document.getElementById('selectorControls');
+            this.noSelectionMsg = document.getElementById('noSelectionMsg');
+            this.closeSelectorBtn = document.getElementById('closeSelectorBtn');
+            this.addElementBtn = document.getElementById('addElementBtn');
+            this.deleteElementBtn = document.getElementById('deleteElementBtn');
+            this.doneEditingBtn = document.getElementById('doneEditingBtn');
+            this.moveXInput = document.getElementById('ctrlMoveX');
+            this.moveYInput = document.getElementById('ctrlMoveY');
+            this.uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+            this.removePhotoBtn = document.getElementById('removePhotoBtn');
+            this.photoFileInput = document.getElementById('ctrlPhotoFile');
+            this.photoActions = document.getElementById('photoActions');
+            // photo-specific control buttons
+            this.photoMoveUp = document.getElementById('photoMoveUp');
+            this.photoMoveDown = document.getElementById('photoMoveDown');
+            this.photoMoveLeft = document.getElementById('photoMoveLeft');
+            this.photoMoveRight = document.getElementById('photoMoveRight');
+            this.photoScaleUp = document.getElementById('photoScaleUp');
+            this.photoScaleDown = document.getElementById('photoScaleDown');
+            this.photoReset = document.getElementById('photoReset');
+        }
+
+        setupEventListeners() {
+            this.closeSelectorBtn.addEventListener('click', () => this.closeSelector());
+            this.addElementBtn.addEventListener('click', () => this.addCustomElement());
+            this.deleteElementBtn.addEventListener('click', () => this.deleteSelected());
+            this.doneEditingBtn.addEventListener('click', () => this.closeSelector());
+            this.overlay.addEventListener('click', () => this.closeSelector());
+
+            // Control sliders
+            document.getElementById('ctrlMoveX').addEventListener('input', (e) => this.updateControl('moveX', parseFloat(e.target.value)));
+            document.getElementById('ctrlMoveY').addEventListener('input', (e) => this.updateControl('moveY', parseFloat(e.target.value)));
+            document.getElementById('ctrlScaleX').addEventListener('input', (e) => this.updateControl('scaleX', parseFloat(e.target.value)));
+            document.getElementById('ctrlScaleY').addEventListener('input', (e) => this.updateControl('scaleY', parseFloat(e.target.value)));
+            document.getElementById('ctrlRotateZ').addEventListener('input', (e) => this.updateControl('rotateZ', parseFloat(e.target.value)));
+            document.getElementById('ctrlColor').addEventListener('change', (e) => this.updateControl('color', e.target.value));
+
+            // Update sliders display
+            document.getElementById('ctrlMoveX').addEventListener('input', (e) => {
+                document.getElementById('ctrlMoveXVal').textContent = e.target.value + 'px';
+            });
+            document.getElementById('ctrlMoveY').addEventListener('input', (e) => {
+                document.getElementById('ctrlMoveYVal').textContent = e.target.value + 'px';
+            });
+            document.getElementById('ctrlScaleX').addEventListener('input', (e) => {
+                document.getElementById('ctrlScaleXVal').textContent = Math.round(parseFloat(e.target.value) * 100) + '%';
+            });
+            document.getElementById('ctrlScaleY').addEventListener('input', (e) => {
+                document.getElementById('ctrlScaleYVal').textContent = Math.round(parseFloat(e.target.value) * 100) + '%';
+            });
+            document.getElementById('ctrlRotateZ').addEventListener('input', (e) => {
+                document.getElementById('ctrlRotateZVal').textContent = e.target.value + '°';
+            });
+
+            // Photo upload/remove handlers
+            if (this.uploadPhotoBtn && this.photoFileInput) {
+                this.uploadPhotoBtn.addEventListener('click', () => this.photoFileInput.click());
+                this.photoFileInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const dataUrl = ev.target.result;
+                        const img = document.getElementById('resumePhoto');
+                        const container = document.querySelector('.resume-header-photo-container');
+                        if (img) {
+                            img.src = dataUrl;
+                            img.style.display = 'block';
+                        }
+                        if (container) {
+                            container.style.display = 'flex';
+                            const ph = container.querySelector('.photo-placeholder');
+                            if (ph) ph.style.display = 'none';
+                        }
+                        // show remove button when photo set
+                        if (this.removePhotoBtn) this.removePhotoBtn.style.display = 'inline-flex';
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (this.removePhotoBtn) {
+                this.removePhotoBtn.addEventListener('click', () => {
+                    const img = document.getElementById('resumePhoto');
+                    const container = document.querySelector('.resume-header-photo-container');
+                    if (img) {
+                        img.removeAttribute('src');
+                        img.style.display = 'none';
+                    }
+                    if (container) {
+                        container.style.display = 'none';
+                        const ph = container.querySelector('.photo-placeholder');
+                        if (ph) ph.style.display = 'flex';
+                    }
+                    if (this.removePhotoBtn) this.removePhotoBtn.style.display = 'none';
+                });
+            }
+
+            // Photo move/scale handlers
+            const step = 8; // px per click
+            const scaleStep = 0.06; // scale per click
+            const getPhotoElem = () => this.elements.get('photo');
+            const applyPhoto = () => {
+                // ensure photo element exists in map
+                const e = getPhotoElem();
+                if (!e) return;
+                this.selectedElement = 'photo';
+                this.applyElementStyles();
+            };
+
+            if (this.photoMoveUp) this.photoMoveUp.addEventListener('click', () => { const p = getPhotoElem(); p.moveY -= step; applyPhoto(); });
+            if (this.photoMoveDown) this.photoMoveDown.addEventListener('click', () => { const p = getPhotoElem(); p.moveY += step; applyPhoto(); });
+            if (this.photoMoveLeft) this.photoMoveLeft.addEventListener('click', () => { const p = getPhotoElem(); p.moveX -= step; applyPhoto(); });
+            if (this.photoMoveRight) this.photoMoveRight.addEventListener('click', () => { const p = getPhotoElem(); p.moveX += step; applyPhoto(); });
+            if (this.photoScaleUp) this.photoScaleUp.addEventListener('click', () => { const p = getPhotoElem(); p.scaleX += scaleStep; p.scaleY += scaleStep; applyPhoto(); });
+            if (this.photoScaleDown) this.photoScaleDown.addEventListener('click', () => { const p = getPhotoElem(); p.scaleX = Math.max(0.2, p.scaleX - scaleStep); p.scaleY = Math.max(0.2, p.scaleY - scaleStep); applyPhoto(); });
+            if (this.photoReset) this.photoReset.addEventListener('click', () => { const p = getPhotoElem(); p.moveX = 0; p.moveY = 0; p.scaleX = 1; p.scaleY = 1; applyPhoto(); });
+
+            // Make header elements clickable to select
+            document.addEventListener('click', (e) => {
+                const element = e.target.closest('.header-element');
+                if (element && this.selector.classList.contains('active')) {
+                    const elementId = element.getAttribute('data-element-id');
+                    this.selectElement(elementId);
+                }
+            });
+
+            // Menu option click
+            const editHeadOption = document.querySelector('[data-tool="edit-head"]');
+            if (editHeadOption) {
+                editHeadOption.addEventListener('click', () => this.openSelector());
+            }
+        }
+
+        renderElementsList() {
+            this.elementsList.innerHTML = '';
+            this.elements.forEach((elem, key) => {
+                const div = document.createElement('div');
+                div.className = 'selector-element-item';
+                if (this.selectedElement === key) div.classList.add('selected');
+                
+                const label = elem.native ? '<span class="element-item-label">Native</span>' : '<span class="element-item-label" style="background:#ff6b6b;">Custom</span>';
+                
+                // Build element row with optional delete button for custom elements
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'element-item-name';
+                nameSpan.textContent = elem.name;
+                div.appendChild(nameSpan);
+
+                const labelNode = document.createElement('span');
+                labelNode.className = 'element-item-label';
+                labelNode.style.marginLeft = '8px';
+                if (elem.native) {
+                    labelNode.textContent = 'Native';
+                } else {
+                    labelNode.textContent = 'Custom';
+                    labelNode.style.background = '#ff6b6b';
+                }
+                div.appendChild(labelNode);
+
+                if (!elem.native) {
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'element-delete-btn';
+                    delBtn.title = 'Delete element';
+                    delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    delBtn.style.marginLeft = '10px';
+                    delBtn.addEventListener('click', (ev) => {
+                        ev.stopPropagation();
+                        this.deleteElementById(key);
+                    });
+                    div.appendChild(delBtn);
+                }
+
+                div.addEventListener('click', () => this.selectElement(key));
+                this.elementsList.appendChild(div);
+            });
+        }
+
+        selectElement(elementId) {
+            this.selectedElement = elementId;
+            const elem = this.elements.get(elementId);
+            
+            // Update UI
+            this.renderElementsList();
+            this.controls.style.display = 'block';
+            this.noSelectionMsg.style.display = 'none';
+            this.deleteElementBtn.style.display = elem.native ? 'none' : 'block';
+            
+            // Update control values
+            document.getElementById('ctrlMoveX').value = elem.moveX;
+            document.getElementById('ctrlMoveXVal').textContent = elem.moveX + 'px';
+            document.getElementById('ctrlMoveY').value = elem.moveY;
+            document.getElementById('ctrlMoveYVal').textContent = elem.moveY + 'px';
+            document.getElementById('ctrlScaleX').value = elem.scaleX;
+            document.getElementById('ctrlScaleXVal').textContent = Math.round(elem.scaleX * 100) + '%';
+            document.getElementById('ctrlScaleY').value = elem.scaleY;
+            document.getElementById('ctrlScaleYVal').textContent = Math.round(elem.scaleY * 100) + '%';
+            document.getElementById('ctrlRotateZ').value = elem.rotateZ;
+            document.getElementById('ctrlRotateZVal').textContent = elem.rotateZ + '°';
+            document.getElementById('ctrlColor').value = elem.color;
+            
+            // Highlight selected element in header
+            this.highlightElement(elementId);
+            this.applyElementStyles();
+
+            // Show photo actions only when photo element selected
+            if (this.photoActions) {
+                if (elem && elem.type === 'image') {
+                    this.photoActions.style.display = 'flex';
+                    const img = document.getElementById('resumePhoto');
+                    if (img && img.getAttribute('src') && img.getAttribute('src').trim() !== '') {
+                        if (this.removePhotoBtn) this.removePhotoBtn.style.display = 'inline-flex';
+                    } else {
+                        if (this.removePhotoBtn) this.removePhotoBtn.style.display = 'none';
+                    }
+                } else {
+                    this.photoActions.style.display = 'none';
+                }
+            }
+        }
+
+        updateControl(property, value) {
+            if (!this.selectedElement) return;
+            const elem = this.elements.get(this.selectedElement);
+            elem[property] = value;
+            this.applyElementStyles();
+        }
+
+        highlightElement(elementId) {
+            document.querySelectorAll('.header-element').forEach(el => {
+                el.classList.remove('selected');
+            });
+            const elem = document.querySelector(`[data-element-id="${elementId}"]`);
+            if (elem) elem.classList.add('selected');
+        }
+
+        applyElementStyles() {
+            const elem = this.elements.get(this.selectedElement);
+            let target = null;
+
+            switch(this.selectedElement) {
+                case 'name':
+                    target = document.getElementById('resumeName');
+                    break;
+                case 'contact':
+                    target = document.getElementById('resumeContact');
+                    break;
+                case 'photo':
+                    // apply transforms to the photo container so movement affects placement
+                    target = document.querySelector('[data-element-id="photo"]');
+                    break;
+                case 'head':
+                    target = document.getElementById('headerBg');
+                    break;
+                default:
+                    target = document.getElementById(this.selectedElement);
+            }
+
+            if (target) {
+                // ensure transform origin is centered for consistent scaling/rotation
+                target.style.transformOrigin = '50% 50%';
+                target.style.transform = `translate(${elem.moveX}px, ${elem.moveY}px) scaleX(${elem.scaleX}) scaleY(${elem.scaleY}) rotateZ(${elem.rotateZ}deg)`;
+                target.style.color = elem.color;
+            }
+        }
+
+        applyInitialStyles() {
+            this.elements.forEach((elem, key) => {
+                let target = null;
+                switch(key) {
+                    case 'name':
+                        target = document.getElementById('resumeName');
+                        break;
+                    case 'contact':
+                        target = document.getElementById('resumeContact');
+                        break;
+                    case 'photo':
+                        target = document.getElementById('resumePhoto');
+                        break;
+                    case 'head':
+                        target = document.getElementById('headerBg');
+                        target.style.background = 'linear-gradient(135deg, #333333 0%, #1a1a1a 100%)';
+                        break;
+                }
+                if (target) {
+                    target.style.color = elem.color;
+                }
+            });
+
+            // Toggle photo placeholder visibility depending on whether an image src is set
+            const img = document.getElementById('resumePhoto');
+            const container = document.querySelector('.resume-header-photo-container');
+            const ph = container ? container.querySelector('.photo-placeholder') : null;
+            if (img && container) {
+                if (img.getAttribute('src') && img.getAttribute('src').trim() !== '') {
+                    container.style.display = 'flex';
+                    img.style.display = 'block';
+                    if (ph) ph.style.display = 'none';
+                } else {
+                    // hide entire photo container until a photo is chosen
+                    container.style.display = 'none';
+                    img.style.display = 'none';
+                    if (ph) ph.style.display = 'flex';
+                }
+            }
+        }
+
+        addCustomElement() {
+            this.customCounter++;
+            const newId = `custom_${this.customCounter}`;
+            this.elements.set(newId, {
+                id: newId,
+                name: `Custom ${this.customCounter}`,
+                type: 'text',
+                native: false,
+                moveX: 0,
+                moveY: 0,
+                scaleX: 1,
+                scaleY: 1,
+                rotateZ: 0,
+                color: '#ffffff'
+            });
+            // Create corresponding DOM node inside header so user can edit text
+            const headerText = document.querySelector('.resume-header-text');
+            if (headerText) {
+                const el = document.createElement('div');
+                el.className = 'resume-custom header-element';
+                el.id = newId;
+                el.setAttribute('data-element-id', newId);
+                el.contentEditable = true;
+                el.textContent = `Custom ${this.customCounter}`;
+                el.style.minWidth = '120px';
+                el.style.padding = '4px 6px';
+                el.style.display = 'inline-block';
+                el.style.marginTop = '6px';
+                headerText.appendChild(el);
+            }
+            this.renderElementsList();
+            this.selectElement(newId);
+        }
+
+        deleteSelected() {
+            if (!this.selectedElement || this.elements.get(this.selectedElement).native) return;
+            const id = this.selectedElement;
+            this.elements.delete(id);
+            // remove DOM node if exists
+            const dom = document.querySelector(`[data-element-id="${id}"]`);
+            if (dom && dom.parentNode) dom.parentNode.removeChild(dom);
+            this.selectedElement = null;
+            this.renderElementsList();
+            this.controls.style.display = 'none';
+            this.noSelectionMsg.style.display = 'block';
+            this.deleteElementBtn.style.display = 'none';
+        }
+
+        deleteElementById(id) {
+            const elem = this.elements.get(id);
+            if (!elem || elem.native) return;
+            this.elements.delete(id);
+            // remove DOM element if present
+            const dom = document.querySelector(`[data-element-id="${id}"]`);
+            if (dom && dom.parentNode) dom.parentNode.removeChild(dom);
+            // if deleted element was selected, clear selection
+            if (this.selectedElement === id) {
+                this.selectedElement = null;
+                this.controls.style.display = 'none';
+                this.noSelectionMsg.style.display = 'block';
+                this.deleteElementBtn.style.display = 'none';
+            }
+            this.renderElementsList();
+        }
+
+        openSelector() {
+            this.overlay.classList.add('active');
+            this.selector.classList.add('active');
+            // Keep the overlay visible but allow pointer events to pass through
+            // so users can scroll/select content while the selector is open.
+            this.overlay.style.pointerEvents = 'none';
+            this.selector.style.pointerEvents = 'auto';
+        }
+
+        closeSelector() {
+            this.overlay.classList.remove('active');
+            this.selector.classList.remove('active');
+            // Restore overlay pointer behavior (non-blocking)
+            this.overlay.style.pointerEvents = 'none';
+            document.querySelectorAll('.header-element').forEach(el => {
+                el.classList.remove('selected');
+            });
+        }
+    }
+
+    // Initialize Header Element Manager
+    const headerManager = new HeaderElementManager();
+
+    // Other menu tools remain available
+    function addNewSection() {
+        const a4Sheet = document.querySelector('.a4-sheet');
+        const newSection = document.createElement('div');
+        newSection.className = 'resume-section editable';
+
+        // Create editable heading/title
+        const title = document.createElement('div');
+        title.className = 'resume-section-title';
+        title.contentEditable = 'true';
+        title.textContent = 'NEW SECTION';
+
+        // Create editable content area
+        const content = document.createElement('div');
+        content.className = 'resume-section-content';
+        content.contentEditable = 'true';
+        content.innerHTML = 'Add your content here';
+
+        // Apply current text editor styles (if available) so new section matches existing formatting
+        try {
+            if (window.textEditor) {
+                const size = textEditor.currentFontSize ? (textEditor.currentFontSize + 'pt') : null;
+                const family = textEditor.currentFontFamily || null;
+                const color = textEditor.currentColor || null;
+                const weight = textEditor.currentBold ? 'bold' : 'normal';
+                const decoration = textEditor.currentUnderline ? 'underline' : 'none';
+
+                if (size) {
+                    title.style.fontSize = size;
+                    content.style.fontSize = size;
+                }
+                if (family) content.style.fontFamily = family;
+                if (color) content.style.color = color;
+                if (weight) content.style.fontWeight = weight;
+                if (decoration) content.style.textDecoration = decoration;
+            } else {
+                // Fallback: copy computed styles from an existing section content
+                const sample = document.querySelector('.a4-sheet .resume-section-content');
+                if (sample) {
+                    const cs = window.getComputedStyle(sample);
+                    title.style.fontSize = cs.fontSize;
+                    content.style.fontSize = cs.fontSize;
+                    content.style.fontFamily = cs.fontFamily;
+                    content.style.color = cs.color;
+                    content.style.fontWeight = cs.fontWeight;
+                }
+            }
+        } catch (e) {
+            // ignore and use defaults
+            console.warn('Failed to apply styles to new section', e);
+        }
+
+        newSection.appendChild(title);
+        newSection.appendChild(content);
+        a4Sheet.appendChild(newSection);
+
+        // Place caret in the title so user can immediately rename
+        title.focus();
+        console.log('New section added');
+    }
+
+    function enableBulletMode() {
+        const sections = document.querySelectorAll('.resume-section-content');
+        sections.forEach(section => {
+            section.focus();
+        });
+        console.log('Bullet point mode enabled');
+    }
+
+    function openColorPicker() {
+        const color = prompt('Enter color code (e.g., #2196F3):');
+        if (color) {
+            const a4Sheet = document.querySelector('.a4-sheet');
+            a4Sheet.style.color = color;
+        }
+    }
+
+    function openFontSelector() {
+        const fontSize = prompt('Enter font size (e.g., 11pt):');
+        if (fontSize) {
+            const a4Sheet = document.querySelector('.a4-sheet');
+            a4Sheet.style.fontSize = fontSize;
+        }
+    }
+
+    function saveMovableSections() {
+    const data = {};
+
+    document.querySelectorAll('.movable-container').forEach(box => {
+        const id = box.dataset.movableFor;
+        data[id] = {
+            left: box.style.left,
+            top: box.style.top,
+            width: box.style.width,
+            height: box.style.height,
+            html: box.querySelector('.movable-content').innerHTML
+        };
+    });
+
+    localStorage.setItem("resume_movable_sections", JSON.stringify(data));
+}
+
+
+    function enableMoveScale() {
+            showNotification('Move & Scale mode enabled! Click sections to move and resize them.');
+
+        const a4Sheet = document.querySelector('.a4-sheet');
+        a4Sheet.style.cursor = 'grab';
+        console.log('Move and scale mode enabled');
+    }
+
+    function loadSavedResume() {
+    const saved = localStorage.getItem('resumeData');
+    if (saved) {
+        const resumeData = JSON.parse(saved);
+        console.log('Loaded saved resume:', resumeData);
+        // You can implement loading logic here
+    }
+}
+
+// Call on page load
+document.addEventListener('DOMContentLoaded', loadSavedResume);
+
+    /* ===== TEXT EDITOR CLASS ===== */
+    class TextEditor {
+        constructor() {
+            this.mode = 'all'; // 'all' or 'selected'
+            this.selectedRange = null;
+            this.currentColor = '#333333';
+            this.currentFontFamily = 'Arial, sans-serif';
+            this.currentFontSize = '11';
+            this.currentBold = false;
+            this.currentUnderline = false;
+            this.isTextSelectionMode = false;
+            this.a4Sheet = document.querySelector('.a4-sheet');
+            this.originalUserSelect = null;
+            this.init();
+        }
+
+        init() {
+            this.setupElements();
+            this.setupEventListeners();
+        }
+
+        setupElements() {
+            // Overlay
+            this.overlay = document.getElementById('textEditorOverlay');
+            this.modal = document.getElementById('textEditorModal');
+            
+            // Close buttons
+            this.closeBtn = document.getElementById('textEditorClose');
+            this.cancelBtn = document.getElementById('textEditorCancel');
+            
+            // Mode buttons
+            this.modeAllBtn = document.getElementById('modeAllText');
+            this.modeSelectedBtn = document.getElementById('modeSelectedText');
+            
+            // Control inputs
+            this.colorPicker = document.getElementById('textColorPicker');
+            this.fontFamily = document.getElementById('textFontFamily');
+            this.fontSize = document.getElementById('textFontSize');
+            this.boldBtn = document.getElementById('textBoldBtn');
+            this.underlineBtn = document.getElementById('textUnderlineBtn');
+            
+            // Preview
+            this.preview = document.getElementById('textPreview');
+            
+            // Apply button
+            this.applyBtn = document.getElementById('textEditorApply');
+        }
+
+        setupEventListeners() {
+            // Close modal
+            this.closeBtn.addEventListener('click', () => this.closeModal());
+            this.cancelBtn.addEventListener('click', () => this.closeModal());
+            this.overlay.addEventListener('click', () => this.closeModal());
+
+            // Mode toggle
+            this.modeAllBtn.addEventListener('click', () => this.setMode('all'));
+            this.modeSelectedBtn.addEventListener('click', () => this.setMode('selected'));
+
+            // Control changes with live preview
+            this.colorPicker.addEventListener('input', (e) => {
+                this.currentColor = e.target.value;
+                this.updateLivePreview();
+            });
+
+            this.fontFamily.addEventListener('change', (e) => {
+                this.currentFontFamily = e.target.value;
+                this.updateLivePreview();
+            });
+
+            this.fontSize.addEventListener('input', (e) => {
+                this.currentFontSize = e.target.value;
+                this.updateLivePreview();
+            });
+
+            this.boldBtn.addEventListener('click', () => {
+                this.currentBold = !this.currentBold;
+                this.boldBtn.classList.toggle('active', this.currentBold);
+                this.updateLivePreview();
+            });
+
+            this.underlineBtn.addEventListener('click', () => {
+                this.currentUnderline = !this.currentUnderline;
+                this.underlineBtn.classList.toggle('active', this.currentUnderline);
+                this.updateLivePreview();
+            });
+
+            // Apply changes
+            this.applyBtn.addEventListener('click', () => this.applyChanges());
+
+            // Prevent modal from closing when clicking inside it
+            this.modal.addEventListener('click', (e) => e.stopPropagation());
+        }
+
+        setMode(newMode) {
+            this.mode = newMode;
+            const instructions = document.getElementById('editorInstructions');
+            
+            // Update button states
+            if (newMode === 'all') {
+                this.modeAllBtn.classList.add('active');
+                this.modeSelectedBtn.classList.remove('active');
+                this.disableTextSelection();
+                // Block background interactions so 'all' formatting cannot be interfered with
+                if (this.overlay) this.overlay.style.pointerEvents = 'auto';
+                if (instructions) {
+                    instructions.textContent = 'All text will be formatted - adjust controls below';
+                }
+            } else {
+                this.modeAllBtn.classList.remove('active');
+                this.modeSelectedBtn.classList.add('active');
+                this.enableTextSelection();
+                // Allow clicks/selection through the overlay so user can select text under the modal
+                if (this.overlay) this.overlay.style.pointerEvents = 'none';
+                if (instructions) {
+                    instructions.textContent = 'Select text in the resume to format it - then adjust controls';
+                }
+            }
+        }
+
+        enableTextSelection() {
+            // Enable text selection mode on A4 sheet
+            if (this.a4Sheet) {
+                this.a4Sheet.classList.add('text-selection-active');
+                
+                // Remove contenteditable to allow text selection
+                const editableElements = this.a4Sheet.querySelectorAll('[contenteditable]');
+                editableElements.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                });
+                
+                // Enable text selection on all content
+                const allText = this.a4Sheet.querySelectorAll(
+                    '.resume-section-title, .resume-section-content, .resume-entry, .resume-name, .resume-contact, .resume-custom'
+                );
+                allText.forEach(el => {
+                    el.style.userSelect = 'text';
+                    el.style.WebkitUserSelect = 'text';
+                    el.style.cursor = 'text';
+                });
+            }
+            this.isTextSelectionMode = true;
+        }
+
+        disableTextSelection() {
+            // Disable text selection mode on A4 sheet
+            if (this.a4Sheet) {
+                this.a4Sheet.classList.remove('text-selection-active');
+                
+                // Restore contenteditable attributes
+                const sections = this.a4Sheet.querySelectorAll('.resume-section-title, .resume-section-content, .resume-entry, .resume-name, .resume-contact, .resume-custom');
+                sections.forEach(el => {
+                    if (!el.hasAttribute('contenteditable')) {
+                        el.setAttribute('contenteditable', 'true');
+                    }
+                });
+            }
+            this.isTextSelectionMode = false;
+        }
+
+        updateLivePreview() {
+            // Only update preview on A4 sheet if in 'all' mode
+            if (this.mode === 'all') {
+                const fontWeight = this.currentBold ? 'bold' : 'normal';
+                const textDecoration = this.currentUnderline ? 'underline' : 'none';
+                
+                // Update ALL text elements in resume - including ALL resume entries and paragraphs
+                const allElements = this.a4Sheet.querySelectorAll(
+                    '.resume-section-title, .resume-section-content, .resume-entry, ' +
+                    '.resume-name, .resume-contact, .resume-custom, ' +
+                    '.entry-title, .entry-subtitle, .entry-description, .entry-header, .entry-date, ' +
+                    '[contenteditable]'
+                );
+                
+                allElements.forEach(element => {
+                    // Skip any element inside the header — header is only editable via header customizer
+                    if (element.closest && element.closest('.resume-header')) {
+                        return;
+                    }
+                    element.style.color = this.currentColor;
+                    element.style.fontFamily = this.currentFontFamily;
+                    element.style.fontSize = this.currentFontSize + 'pt';
+                    element.style.fontWeight = fontWeight;
+                    element.style.textDecoration = textDecoration;
+                });
+            }
+        }
+
+        openModal() {
+            // Save current selection before opening
+            this.saveSelection();
+            
+            this.overlay.classList.add('active');
+            this.modal.classList.add('active');
+            // Let setMode control whether the overlay blocks interaction.
+            this.modal.style.pointerEvents = 'auto';
+            
+            // Reset to 'all' mode by default when opening
+            this.setMode('all');
+        }
+
+        closeModal() {
+            this.overlay.classList.remove('active');
+            this.modal.classList.remove('active');
+            // Ensure overlay does not block interaction after closing
+            if (this.overlay) this.overlay.style.pointerEvents = 'none';
+            if (this.modal) this.modal.style.pointerEvents = 'none';
+            
+            // Disable text selection mode when closing
+            this.disableTextSelection();
+            
+            // Restore selection if needed
+            this.restoreSelection();
+        }
+
+        saveSelection() {
+            const sel = window.getSelection();
+            if (sel.rangeCount > 0) {
+                this.selectedRange = sel.getRangeAt(0);
+            } else {
+                this.selectedRange = null;
+            }
+        }
+
+        restoreSelection() {
+            if (this.selectedRange) {
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(this.selectedRange);
+            }
+        }
+
+        applyChanges() {
+            const fontWeight = this.currentBold ? 'bold' : 'normal';
+            const textDecoration = this.currentUnderline ? 'underline' : 'none';
+            
+            if (this.mode === 'all') {
+                // Apply to ALL elements in the resume
+                const allElements = this.a4Sheet.querySelectorAll(
+                    '.resume-section-title, .resume-section-content, .resume-entry, ' +
+                    '.resume-name, .resume-contact, .resume-custom, ' +
+                    '.entry-title, .entry-subtitle, .entry-description, .entry-header, .entry-date, ' +
+                    '[contenteditable]'
+                );
+                allElements.forEach(element => {
+                    // Skip header elements entirely — header customization uses its own controls
+                    if (element.closest && element.closest('.resume-header')) return;
+                    element.style.color = this.currentColor;
+                    element.style.fontFamily = this.currentFontFamily;
+                    element.style.fontSize = this.currentFontSize + 'pt';
+                    element.style.fontWeight = fontWeight;
+                    element.style.textDecoration = textDecoration;
+                });
+                
+                console.log(`Applied formatting to ${allElements.length} elements`);
+            } else {
+                // Apply to selected text only
+                this.applyToSelectedText(fontWeight, textDecoration);
+            }
+
+            console.log(`Text editor applied changes in ${this.mode} mode`);
+            this.closeModal();
+        }
+
+        applyToSelectedText(fontWeight, textDecoration) {
+            const sel = window.getSelection();
+            
+            if (sel.rangeCount === 0) {
+                console.warn('No text selected');
+                alert('Please select some text in the resume first!');
+                return;
+            }
+
+            const range = sel.getRangeAt(0);
+            const selectedText = range.toString();
+
+            if (selectedText.length === 0) {
+                console.warn('Please select some text first');
+                alert('Please select some text first!');
+                return;
+            }
+
+            // Create a span to wrap the selected text with styles
+            const span = document.createElement('span');
+            // If selection is inside the header, only apply font size to avoid changing header color or weight
+            const startContainer = range.startContainer && range.startContainer.nodeType === 3 ? range.startContainer.parentNode : range.startContainer;
+            const inHeader = startContainer && startContainer.closest && startContainer.closest('.resume-header');
+            if (inHeader) {
+                // Do not allow text-editor to change header content — instruct user
+                alert('To change header text size or formatting, use the Header customizer (Tools → Edit Head).');
+                return;
+            }
+            span.style.color = this.currentColor;
+            span.style.fontFamily = this.currentFontFamily;
+            span.style.fontSize = this.currentFontSize + 'pt';
+            span.style.fontWeight = fontWeight;
+            span.style.textDecoration = textDecoration;
+
+            try {
+                // Try to surround contents
+                range.surroundContents(span);
+            } catch (e) {
+                // If surroundContents fails, use a different approach
+                // Extract the range content and wrap it
+                const rangeContents = range.extractContents();
+                span.appendChild(rangeContents);
+                range.insertNode(span);
+                
+                // Merge with parent if needed to clean up
+                const parent = span.parentNode;
+                if (parent) {
+                    // Normalize the parent to merge text nodes
+                    parent.normalize();
+                }
+            }
+            
+            // Clear selection
+            sel.removeAllRanges();
+            console.log('Text formatting applied to selected text');
+        }
+    }
+
+    // Initialize Text Editor
+    const textEditor = new TextEditor();
+
+    // Override the text-edit menu option handler
+    const enableEditTextMode = () => {
+        textEditor.openModal();
+    };
+
+    // Update the menu option click handler for text-edit
+    const textEditOption = document.querySelector('[data-tool="text-edit"]');
+    if (textEditOption) {
+        textEditOption.addEventListener('click', enableEditTextMode);
+    }
+// Move & Scale feature: toggle mode and create draggable/resizable overlays for resume sections
+(function(){
+    let moveScaleActive = false;
+    const a4sheet = document.querySelector('.a4-sheet');
+    const sectionSelector = '.resume-section.editable';
+
+    function enableMoveScale() {
+        moveScaleActive = !moveScaleActive;
+        if (moveScaleActive) {
+            // attach click handlers to make sections movable
+            document.querySelectorAll(sectionSelector).forEach(s => {
+                s.addEventListener('click', sectionClickHandler);
+                s.style.cursor = 'pointer';
+            });
+            console.log('Move & Scale: active - click a section to make it movable');
+        } else {
+            // detach handlers
+            document.querySelectorAll(sectionSelector).forEach(s => {
+                s.removeEventListener('click', sectionClickHandler);
+                s.style.cursor = '';
+            });
+            console.log('Move & Scale: disabled');
+        }
+    }
+
+    // Save Resume Functionality
+function saveResume() {
+    // Collect all movable section data
+    const movableData = {};
+    document.querySelectorAll('.movable-container').forEach(container => {
+        const sectionId = container.dataset.movableFor;
+        movableData[sectionId] = {
+            left: container.style.left,
+            top: container.style.top,
+            width: container.style.width,
+            height: container.style.height,
+            content: container.querySelector('.movable-content').innerHTML
+        };
+    });
+
+    // Collect header element transformations
+    const headerData = {};
+    headerManager.elements.forEach((elem, key) => {
+        headerData[key] = {
+            moveX: elem.moveX,
+            moveY: elem.moveY,
+            scaleX: elem.scaleX,
+            scaleY: elem.scaleY,
+            rotateZ: elem.rotateZ,
+            color: elem.color
+        };
+    });
+
+    // Collect text formatting
+    const textData = {
+        color: textEditor.currentColor,
+        fontFamily: textEditor.currentFontFamily,
+        fontSize: textEditor.currentFontSize,
+        bold: textEditor.currentBold,
+        underline: textEditor.currentUnderline
+    };
+
+    // Save to localStorage
+    const resumeData = {
+        movableSections: movableData,
+        headerElements: headerData,
+        textFormatting: textData,
+        lastSaved: new Date().toISOString()
+    };
+
+    localStorage.setItem('resumeData', JSON.stringify(resumeData));
+    
+    // Show save notification
+    showNotification('Resume saved successfully!', 'success');
+    console.log('Resume saved:', resumeData);
+}
+
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#4CAF50' : '#2196F3'};
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 10000;
+        font-weight: 600;
+        animation: slideIn 0.3s ease;
+    `;
+    
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
+}
+
+// Add CSS for animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+
+    function sectionClickHandler(e) {
+        e.stopPropagation();
+        const section = e.currentTarget;
+        createMovableFromSection(section);
+    }
+
+    function createMovableFromSection(section) {
+        if (!a4sheet) return;
+        // mark and avoid duplicate conversion
+        if (section.dataset.movable === 'true') {
+            const existing = document.querySelector(`[data-movable-for="${section.dataset.section}"]`);
+            if (existing) existing.style.zIndex = (getMaxZIndex() + 1).toString();
+            return;
+        }
+
+        const rect = section.getBoundingClientRect();
+        const parentRect = a4sheet.getBoundingClientRect();
+        const left = rect.left - parentRect.left;
+        const top = rect.top - parentRect.top;
+
+        const container = document.createElement('div');
+        container.className = 'movable-container';
+        container.style.left = left + 'px';
+        container.style.top = top + 'px';
+        container.style.width = rect.width + 'px';
+        container.style.height = rect.height + 'px';
+        container.dataset.movableFor = section.dataset.section || `section_${Date.now()}`;
+
+        // clone title + content and keep editable
+        const title = section.querySelector('.resume-section-title');
+        const content = section.querySelector('.resume-section-content');
+        const contentWrap = document.createElement('div');
+        contentWrap.className = 'movable-content';
+        contentWrap.contentEditable = 'true';
+        contentWrap.innerHTML = (title ? title.outerHTML : '') + (content ? content.outerHTML : '');
+
+        const handle = document.createElement('div');
+        handle.className = 'movable-handle';
+
+        container.appendChild(contentWrap);
+        container.appendChild(handle);
+        a4sheet.appendChild(container);
+
+        // hide original visuals but keep layout space
+        section.style.visibility = 'hidden';
+        section.dataset.movable = 'true';
+
+        // bring to front on pointerdown
+        container.addEventListener('pointerdown', () => {
+            container.style.zIndex = (getMaxZIndex() + 1).toString();
+        });
+
+        makeDraggable(container);
+        makeResizable(container, handle);
+    }
+
+    function getMaxZIndex() {
+        const els = Array.from(document.querySelectorAll('body *'));
+        return els.reduce((max, el) => {
+            const z = parseInt(window.getComputedStyle(el).zIndex || 0, 10);
+            return isNaN(z) ? max : Math.max(max, z);
+        }, 1000);
+    }
+
+    function makeDraggable(el) {
+        let dragging = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        el.addEventListener('pointerdown', (ev) => {
+            if (ev.target.classList.contains('movable-handle')) return;
+            dragging = true;
+            el.setPointerCapture(ev.pointerId);
+            startX = ev.clientX;
+            startY = ev.clientY;
+            origLeft = parseFloat(el.style.left) || 0;
+            origTop = parseFloat(el.style.top) || 0;
+        });
+
+        el.addEventListener('pointermove', (ev) => {
+            if (!dragging) return;
+            const dx = ev.clientX - startX;
+            const dy = ev.clientY - startY;
+            el.style.left = (origLeft + dx) + 'px';
+            el.style.top = (origTop + dy) + 'px';
+        });
+
+        el.addEventListener('pointerup', (ev) => {
+            if (!dragging) return;
+            dragging = false;
+            try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
+        });
+    }
+
+    function makeResizable(el, handle) {
+        let resizing = false;
+        let startX = 0, startY = 0, startW = 0, startH = 0;
+
+        handle.addEventListener('pointerdown', (ev) => {
+            ev.stopPropagation();
+            resizing = true;
+            handle.setPointerCapture(ev.pointerId);
+            startX = ev.clientX;
+            startY = ev.clientY;
+            startW = el.getBoundingClientRect().width;
+            startH = el.getBoundingClientRect().height;
+        });
+
+        handle.addEventListener('pointermove', (ev) => {
+            if (!resizing) return;
+            const dx = ev.clientX - startX;
+            const dy = ev.clientY - startY;
+            const newW = Math.max(80, startW + dx);
+            const newH = Math.max(40, startH + dy);
+            el.style.width = newW + 'px';
+            el.style.height = newH + 'px';
+        });
+
+        handle.addEventListener('pointerup', (ev) => {
+            if (!resizing) return;
+            resizing = false;
+            try { handle.releasePointerCapture(ev.pointerId); } catch (e) {}
+        });
+    }
+
+    // expose globally so the existing menu option can call it
+    window.enableMoveScale = enableMoveScale;
+
+    // Quick UX: double-click overlay to toggle original visibility
+    document.addEventListener('dblclick', (e) => {
+        const container = e.target.closest('.movable-container');
+        if (!container) return;
+        const forSection = container.dataset.movableFor;
+        const original = Array.from(document.querySelectorAll('.resume-section.editable')).find(s => s.dataset.section === forSection);
+        if (original) original.style.visibility = original.style.visibility === 'hidden' ? 'visible' : 'hidden';
+    });
+})();
+</script>
+       
+
+</body>
+</html>
